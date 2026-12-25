@@ -91,7 +91,9 @@
   .two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:start;}
   @media (max-width:900px){ .two{grid-template-columns:1fr;} }
 
-  .objs{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:clamp(20px,2.4vw,32px);}
+  .objs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.4vw,32px);}
+  @media (max-width:1000px){ .objs{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:680px){ .objs{grid-template-columns:1fr;} }
   figure.obj img{width:100%; height:auto; border-radius:12px; box-shadow:var(--shadow-subtle);}
   figure.obj figcaption{margin-top:16px; display:grid; gap:7px;}
   .obj .addr{font-size:21px; letter-spacing:-0.02em;}
@@ -221,15 +223,6 @@
       <p class="lead">Готовые розетки выглядят одинаково у всех. Разница — в том, что спрятано за стеной: щит, кабельные трассы, подписанные автоматы. Увидеть это можно, только пока стены открыты: дальше всё закроет штукатурка. Поэтому показываем объекты в работе.</p>
     </div>
 
-    <figure class="wide" style="margin-bottom:clamp(40px,5vw,72px)">
-      <img src="img/montazh-romanovskaya.jpg" alt="Кабельные трассы по потолку и стенам квартиры" width="1125" height="1500">
-      <figcaption style="display:grid; gap:14px; padding-bottom:12px">
-        <span class="d3">Трассы по потолку и стенам</span>
-        <span class="addr" style="font-size:16px">Романовская, 21</span>
-        <span class="cap">Так выглядит разводка до того, как её закроет штукатурка и натяжной потолок: линии идут по уровню, без лишних пересечений.</span>
-      </figcaption>
-    </figure>
-
     <div class="objs">
       <figure class="obj">
         <img src="img/shield-romanovskaya.jpg" alt="Квартирный щит с подписанными группами" width="1125" height="1500">
@@ -240,11 +233,11 @@
         </figcaption>
       </figure>
       <figure class="obj">
-        <img src="img/trassy-lanskoe.jpg" alt="Кабельные трассы по потолку с установленными светильниками" width="1125" height="1500">
+        <img src="img/montazh-romanovskaya.jpg" alt="Кабельные трассы по потолку и стенам квартиры" width="1125" height="1500">
         <figcaption>
-          <span class="addr">Ланское шоссе, 43</span>
-          <span class="spec"><span>разводка по потолку</span><span>освещение</span></span>
-          <p class="cap">Линии на светильники разведены и запитаны — свет на объекте есть ещё до отделки.</p>
+          <span class="addr">Романовская, 21</span>
+          <span class="spec"><span>трассы по потолку и стенам</span></span>
+          <p class="cap">Линии идут по уровню, без лишних пересечений.</p>
         </figcaption>
       </figure>
       <figure class="obj">

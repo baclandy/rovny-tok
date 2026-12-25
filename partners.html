@@ -79,8 +79,8 @@
   .two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:start;}
   @media (max-width:900px){ .two{grid-template-columns:1fr;} }
 
-  .objs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,2.4vw,32px);}
-  @media (min-width:1080px){ .objs{grid-template-columns:repeat(4,minmax(0,1fr));} }
+  .objs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.4vw,32px);}
+  @media (max-width:1000px){ .objs{grid-template-columns:repeat(2,minmax(0,1fr));} }
   @media (max-width:680px){ .objs{grid-template-columns:1fr;} }
   figure.obj img{width:100%; height:auto; border-radius:12px; box-shadow:var(--shadow-subtle);}
   figure.obj figcaption{margin-top:16px; display:grid; gap:7px;}
@@ -231,22 +231,6 @@
     </div>
     <div class="objs">
       <figure class="obj">
-        <img src="img/montazh-romanovskaya.jpg" alt="Кабельные трассы по потолку и стенам" width="1125" height="1500">
-        <figcaption>
-          <span class="addr">Романовская, 21</span>
-          <span class="spec"><span>разводка</span></span>
-          <p class="cap">Линии идут по уровню, без лишних пересечений.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/trassy-lanskoe.jpg" alt="Трассы по потолку с установленными светильниками" width="1125" height="1500">
-        <figcaption>
-          <span class="addr">Ланское шоссе, 43</span>
-          <span class="spec"><span>освещение</span></span>
-          <p class="cap">Линии на светильники разведены и запитаны ещё до отделки.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
         <img src="img/shield-romanovskaya.jpg" alt="Квартирный щит с подписанными группами" width="1125" height="1500">
         <figcaption>
           <span class="addr">Романовская, 21</span>
@@ -255,107 +239,43 @@
         </figcaption>
       </figure>
       <figure class="obj">
-        <img src="img/hero-sampsonievskiy.jpg" alt="Щит и вводные линии: Б. Сампсониевский, 77" width="770" height="1027" loading="lazy">
-        <figcaption>
-          <span class="addr">Б. Сампсониевский, 77</span>
-          <span class="spec"><span>щит и вводные линии</span></span>
-          <p class="cap">Кабели сведены в щит ровными рядами, автоматы подписаны.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="media/romanovskaya571/img_1358.jpg" alt="Трассы к щиту: Романовская, 21" width="1200" height="1600" loading="lazy">
+        <img src="img/montazh-romanovskaya.jpg" alt="Кабельные трассы по потолку и стенам квартиры" width="1125" height="1500">
         <figcaption>
           <span class="addr">Романовская, 21</span>
-          <span class="spec"><span>трассы к щиту</span></span>
-          <p class="cap">Линии со всей квартиры собраны в одну трассу и заведены в щит.</p>
+          <span class="spec"><span>трассы по потолку и стенам</span></span>
+          <p class="cap">Линии идут по уровню, без лишних пересечений.</p>
         </figcaption>
       </figure>
       <figure class="obj">
-        <img src="media/romanovskaya7/img_1502.jpg" alt="Ввод и щит: Романовская, 21" width="1200" height="1600" loading="lazy">
-        <figcaption>
-          <span class="addr">Романовская, 21</span>
-          <span class="spec"><span>ввод и щит</span></span>
-          <p class="cap">Повороты трассы идут параллельно, кабели закреплены по всей длине.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="media/lesnaya/img_1517.jpg" alt="Щит в сборе: Лесная, 9к4" width="1200" height="1600" loading="lazy">
-        <figcaption>
-          <span class="addr">Лесная, 9к4</span>
-          <span class="spec"><span>щит в сборе</span></span>
-          <p class="cap">Силовые линии и слаботочка разведены отдельно.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/trassy-sampsonievskiy.jpg" alt="Распределительные коробки: Б. Сампсониевский, 77" width="1125" height="1500" loading="lazy">
+        <img src="img/trassy-sampsonievskiy.jpg" alt="Кабельные трассы и распределительные коробки в комнате" width="1125" height="1500">
         <figcaption>
           <span class="addr">Б. Сампсониевский, 77</span>
-          <span class="spec"><span>распределительные коробки</span></span>
-          <p class="cap">К каждой коробке остаётся доступ.</p>
+          <span class="spec"><span>разводка</span><span>распределительные коробки</span></span>
+          <p class="cap">Отдельные линии на мощную технику закладываются сразу: добавить их после ремонта уже не получится.</p>
         </figcaption>
       </figure>
       <figure class="obj">
-        <img src="img/trassy-novgorodskiy.jpg" alt="Разводка по потолку: Новгородский проспект, 2" width="1125" height="1500" loading="lazy">
+        <img src="img/trassy-novgorodskiy.jpg" alt="Кабельные трассы по стенам квартиры" width="1125" height="1500">
         <figcaption>
           <span class="addr">Новгородский проспект, 2</span>
-          <span class="spec"><span>разводка по потолку</span></span>
-          <p class="cap">Трассы идут прямо, крепления — через равный шаг.</p>
+          <span class="spec"><span>разводка по стенам</span></span>
+          <p class="cap">Трассы идут ровно и по уровню — это видно один раз, пока стены открыты.</p>
         </figcaption>
       </figure>
       <figure class="obj">
-        <img src="img/obj-blyuhera.jpg" alt="Трассы и щит: Генерала Блюхера, 42" width="960" height="1280" loading="lazy">
+        <img src="img/montazh-novgorodskiy.jpg" alt="Электромонтаж в квартире на Новгородском проспекте" width="1125" height="1500">
         <figcaption>
-          <span class="addr">Генерала Блюхера, 42</span>
-          <span class="spec"><span>трассы и щит</span></span>
-          <p class="cap">Поворот к щиту уложен ровными рядами.</p>
+          <span class="addr">Новгородский проспект, 2</span>
+          <span class="spec"><span>монтаж</span></span>
+          <p class="cap">Работаем бригадой: пока одни ведут трассы, другие готовят точки и щит.</p>
         </figcaption>
       </figure>
       <figure class="obj">
-        <img src="img/obj-pulkovskoe.jpg" alt="Ввод в щит: Пулковское шоссе, 5к1" width="960" height="1280" loading="lazy">
+        <img src="img/hero-sampsonievskiy.jpg" alt="Щит и чёрно-синие вводные кабели, уложенные ровными рядами" width="770" height="1027">
         <figcaption>
-          <span class="addr">Пулковское шоссе, 5к1</span>
-          <span class="spec"><span>ввод в щит</span></span>
-          <p class="cap">Линии сходятся к щиту без пересечений.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/obj-planernaya.jpg" alt="Щит в сборе: Планерная, 99" width="960" height="1280" loading="lazy">
-        <figcaption>
-          <span class="addr">Планерная, 99</span>
-          <span class="spec"><span>щит в сборе</span></span>
-          <p class="cap">Автоматы по группам, провода уложены и расключены.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/obj-tavricheskaya.jpg" alt="Щит в сборе: Таврическая, 31–33" width="960" height="1280" loading="lazy">
-        <figcaption>
-          <span class="addr">Таврическая, 31–33</span>
-          <span class="spec"><span>щит в сборе</span></span>
-          <p class="cap">Щит с дверцей, автоматы на каждую группу.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/obj-petrovskiy.jpg" alt="Большой щит: Петровский, 9к2" width="960" height="1280" loading="lazy">
-        <figcaption>
-          <span class="addr">Петровский, 9к2</span>
-          <span class="spec"><span>большой щит</span></span>
-          <p class="cap">Четыре ряда автоматики на большой объект.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/obj-shveytsariya.jpg" alt="Разводка по потолку: ЖК «Маленькая Швейцария»" width="960" height="1280" loading="lazy">
-        <figcaption>
-          <span class="addr">ЖК «Маленькая Швейцария»</span>
-          <span class="spec"><span>разводка по потолку</span></span>
-          <p class="cap">Трассы собраны в одну линию по потолку.</p>
-        </figcaption>
-      </figure>
-      <figure class="obj">
-        <img src="img/obj-novatorov.jpg" alt="Щит и вводные линии: бульвар Новаторов, 67к2" width="960" height="1280" loading="lazy">
-        <figcaption>
-          <span class="addr">Бульвар Новаторов, 67к2</span>
-          <span class="spec"><span>щит и вводные линии</span></span>
-          <p class="cap">Кабели закреплены рядами, автоматы разнесены по группам.</p>
+          <span class="addr">Б. Сампсониевский, 77</span>
+          <span class="spec"><span>щит</span><span>вводные линии</span></span>
+          <p class="cap">Кабели сведены в щит ровными рядами, автоматы подписаны.</p>
         </figcaption>
       </figure>
     </div>
