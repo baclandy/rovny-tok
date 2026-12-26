@@ -652,4 +652,72 @@
 })();
 </script>
 
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115779171', 'ym');
+
+   ym(115779171, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115779171" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<!-- Metrika goals: lead form, phone and messenger clicks -->
+<script>
+(function(){
+  var ID = 115779171;
+  function goal(name, params){ if (window.ym) { try { ym(ID, 'reachGoal', name, params); } catch(e){} } }
+
+  var NAMES = { works: 'объекты', safety: 'безопасность', form: 'блок заявки' };
+  function place(el){
+    if (el.closest('#links')) return 'после отправки формы';
+    if (el.closest('header')) return 'шапка';
+    if (el.closest('footer')) return 'подвал';
+    if (el.closest('.hero')) return 'первый экран';
+    if (el.closest('#lead')) return 'форма заявки';
+    var s = el.closest('section[id], section, main');
+    if (s && s.id) return NAMES[s.id] || s.id;
+    return 'страница';
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href], button[type="submit"]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var where = place(a);
+    var label = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g,' ').slice(0,60);
+
+    if (h.indexOf('tel:') === 0) { goal('call_click', { place: where }); return; }
+    if (/t\.me|wa\.me|whatsapp|max\.ru/i.test(h)) {
+      var m = /t\.me/i.test(h) ? 'telegram' : (/wa\.me|whatsapp/i.test(h) ? 'whatsapp' : 'max');
+      goal('messenger_click', { messenger: m, place: where });
+      return;
+    }
+    if (h.indexOf('#form') !== -1) { goal('cta_click', { place: where, button: label }); return; }
+    if (/works\.html|#works/i.test(h)) { goal('works_click', { place: where, button: label }); return; }
+  }, true);
+
+  var form = document.getElementById('lead');
+  if (form) form.addEventListener('submit', function(){
+    var ch = form.querySelector('input[name="ch"]:checked');
+    var file = document.getElementById('f-file');
+    goal('lead_submit', {
+      channel: ch ? ch.value : '',
+      file: (file && file.files && file.files.length) ? 'прикрепил файл' : 'без файла'
+    });
+  });
+
+  var page = document.getElementById('lb');
+  document.addEventListener('click', function(e){
+    var im = e.target;
+    if (im && im.tagName === 'IMG' && im.getAttribute('role') === 'button') goal('photo_open', { place: place(im) });
+  }, true);
+})();
+</script>
 </body></html>
