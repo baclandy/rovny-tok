@@ -12,6 +12,28 @@
   .brand, header nav a{white-space:nowrap;}
   @media (max-width:400px){ header .btn{padding-inline:14px;} }
   @media (min-width:1181px){ header nav{margin-left:auto;} }
+
+  /* Current running along the page from block to block */
+  body{position:relative; z-index:0;}
+  .tok{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;}
+  .tok svg{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .tok .cable{stroke:color-mix(in srgb, var(--fg) 13%, var(--bg)); stroke-width:5;}
+  .tok .halo{stroke:var(--sky); stroke-width:12; opacity:.2;}
+  .tok .live{stroke:var(--sky); stroke-width:3.5;}
+  .tok .core{stroke:#d9f1ff; stroke-width:1.2;}
+  .tok .bolt{stroke:var(--sky); stroke-width:1.8;}
+  .tok .bolt.b{stroke:#8fd3ff; stroke-width:1.2;}
+  .tok .end{fill:var(--bg); stroke:color-mix(in srgb, var(--fg) 25%, var(--bg)); stroke-width:3; transition:stroke .3s, fill .3s;}
+  .tok .end.on{fill:var(--sky); stroke:var(--sky);}
+  .zap{transition:box-shadow .45s;}
+  .zap.on{box-shadow:0 0 0 2px var(--sky), 0 0 26px -2px color-mix(in srgb, var(--sky) 55%, transparent);}
+  p.capsm.zap, .meta .v.zap{transition:color .4s;}
+  p.capsm.zap.on, .meta .v.zap.on{box-shadow:none; color:var(--sky);}
+  @media (prefers-reduced-motion:no-preference){ .zap.on:not(p):not(.v){animation:zap .55s linear;} }
+  @keyframes zap{
+    0%,22%,46%{box-shadow:0 0 0 3px var(--sky), 0 0 54px 6px var(--sky);}
+    12%,34%{box-shadow:0 0 0 1px var(--sky), 0 0 0 0 transparent;}
+  }
 </style></head><body>
 <title>Ровный ток — электромонтаж</title>
 <meta name="claude:search" content="Сайт электромонтажной бригады: квартиры, частные дома и коммерческие помещения в Санкт-Петербурге и Ленинградской области. На странице фото объектов, правила безопасности, телефон с мессенджерами и форма заявки.">
@@ -516,6 +538,117 @@
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) show(at+(dx<0?1:-1));
   },{passive:true});
+})();
+</script>
+
+<script>
+/* Current: a cable is laid through the gaps between blocks, scrolling drives the current along it */
+(function(){
+  var photo = document.querySelector(".hero-photo"), form = document.getElementById("lead");
+  if (!photo || !form) return;
+  var NS = "http://www.w3.org/2000/svg", calm = matchMedia("(prefers-reduced-motion:reduce)");
+  var box = document.createElement("div"); box.className = "tok"; box.setAttribute("aria-hidden", "true");
+  var svg = document.createElementNS(NS, "svg"); box.appendChild(svg); document.body.appendChild(box);
+  function add(tag, cls){ var n = document.createElementNS(NS, tag); n.setAttribute("class", cls); svg.appendChild(n); return n; }
+  var cable = add("path", "cable"), lit = [add("path", "halo"), add("path", "live"), add("path", "core")];
+  var end = add("circle", "end"), bolts = [add("path", "bolt"), add("path", "bolt b"), add("path", "bolt")];
+  var STEP = 6, pts = [], total = 0, pos = 0, targets = [], raf = 0, last = 0;
+
+  function rect(el){
+    var r = el.getBoundingClientRect(), b = document.body.getBoundingClientRect();
+    return {l:r.left - b.left, r:r.right - b.left, t:r.top - b.top, b:r.bottom - b.top};
+  }
+  function build(){
+    var W = document.body.clientWidth, ph = rect(photo), f = rect(form), ys = [];
+    var inner = rect(document.querySelector(".hero-grid"));
+    var left = Math.max(9, inner.l - 28), right = Math.min(W - 9, inner.r + 28);
+    /* blocks in reading order; the cable crosses the page in the gap after each one */
+    var rows = [ph];
+    function put(el){ if (el) rows.push(rect(el)); }
+    put(document.querySelector(".hero .meta-row"));
+    document.querySelectorAll(".sect").forEach(function(s){
+      s.querySelectorAll(".head, .obj, .morelink, .two, ul.pts").forEach(function(el){
+        if (el.matches(".two ul.pts")) return;
+        var r = rect(el), p = rows[rows.length - 1];
+        if (r.t < p.b) p.b = Math.max(p.b, r.b); else rows.push(r);
+      });
+    });
+    for (var i = 1; i < rows.length; i++) {
+      if (rows[i].t - rows[i-1].b >= 12 && rows[i].t < f.t) ys.push((rows[i].t + rows[i-1].b) / 2);
+    }
+    var x = (ph.l + ph.r) / 2, line = [[x, ph.b - 6]], side = right;
+    ys.forEach(function(y){ line.push([x, y], [side, y]); x = side; side = side === right ? left : right; });
+    var fy = Math.min(f.t + 60, f.b), fx = x === left ? f.l : f.r;
+    /* the form is narrower than the page: come in from the side */
+    line.push([x, fy], [fx, fy]);
+    var d = "M" + line[0];
+    for (i = 1; i < line.length - 1; i++) {
+      var a = line[i-1], c = line[i], e = line[i+1];
+      var la = Math.hypot(c[0]-a[0], c[1]-a[1]), le = Math.hypot(e[0]-c[0], e[1]-c[1]), k = Math.min(16, la/2, le/2);
+      if (!la || !le) continue;
+      d += "L" + [c[0]-(c[0]-a[0])/la*k, c[1]-(c[1]-a[1])/la*k] + "Q" + c + " " + [c[0]+(e[0]-c[0])/le*k, c[1]+(e[1]-c[1])/le*k];
+    }
+    d += "L" + line[line.length-1];
+    cable.setAttribute("d", d); lit.forEach(function(p){ p.setAttribute("d", d); });
+    end.setAttribute("cx", fx); end.setAttribute("cy", fy); end.setAttribute("r", 6);
+    total = cable.getTotalLength(); pts = [];
+    for (var s = 0; s <= total + STEP; s += STEP) { var q = cable.getPointAtLength(Math.min(s, total)); pts.push([q.x, q.y]); }
+
+    targets = [];
+    document.querySelectorAll(".hero-photo, .meta .v, .sect .capsm, .obj img, .morelink, #lead").forEach(function(el){
+      if (el.closest("#lead") && el !== form) return;
+      if (el.closest(".morelink") && !el.matches(".morelink")) return;
+      var r = rect(el), at = 0;
+      if (el === form) at = total - 2;
+      else if (el !== photo) {
+        /* lights up when the current passes nearest to it */
+        var best = 1e9, cx = (r.l + r.r) / 2;
+        for (var j = 0; j < pts.length; j++) {
+          var dy = Math.max(r.t - pts[j][1], 0, pts[j][1] - r.b), dx = Math.abs(cx - pts[j][0]);
+          if (pts[j][1] > r.t + 8) break;
+          var m = dy * 4 + dx; if (m < best) { best = m; at = j * STEP; }
+        }
+      }
+      el.classList.add("zap"); targets.push([el, at]);
+    });
+    pos = Math.max(0, Math.min(pos, total)); paint(false); wake();
+  }
+  function goal(){
+    if (calm.matches) return total;
+    var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+    if (p > .995) return total;
+    var y = scrollY + innerHeight * (.55 + .3 * p), lo = 0, hi = pts.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (pts[mid][1] <= y) lo = mid + 1; else hi = mid; }
+    return Math.min(total, Math.max(0, lo - 1) * STEP);
+  }
+  function zig(px, py){
+    var a = Math.random() * 6.283, len = 16 + Math.random() * 30, n = 5, d = "M" + px + " " + py;
+    for (var i = 1; i <= n; i++) {
+      var o = (Math.random() - .5) * 13, r = len * i / n;
+      d += "L" + (px + Math.cos(a) * r - Math.sin(a) * o).toFixed(1) + " " + (py + Math.sin(a) * r + Math.cos(a) * o).toFixed(1);
+    }
+    return d;
+  }
+  function paint(sparks){
+    var dash = pos.toFixed(1) + " " + (total + 50);
+    lit.forEach(function(p){ p.style.strokeDasharray = dash; p.style.display = pos > 1 ? "" : "none"; });
+    var h = pts[Math.min(pts.length - 1, Math.round(pos / STEP))];
+    bolts.forEach(function(b){ if (sparks) b.setAttribute("d", zig(h[0], h[1])); b.style.display = sparks ? "" : "none"; });
+    end.classList.toggle("on", pos >= total - 2);
+    targets.forEach(function(t){ t[0].classList.toggle("on", pos > 1 && pos >= t[1]); });
+  }
+  function tick(now){
+    raf = 0;
+    var dt = Math.max(4, Math.min(50, now - last)); last = now;
+    var g = goal(), left = g - pos;
+    if (calm.matches || Math.abs(left) < 1) { pos = g; paint(false); return; }
+    pos += left * (1 - Math.exp(-dt / 150));
+    paint(true); raf = requestAnimationFrame(tick);
+  }
+  function wake(){ if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  addEventListener("scroll", wake, {passive:true});
+  new ResizeObserver(build).observe(document.body);
+  build();
 })();
 </script>
 
