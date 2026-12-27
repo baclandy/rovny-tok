@@ -228,7 +228,7 @@
     <nav>
       <a href="#works">Объекты</a>
       <a href="#safety">Безопасность</a>
-      <a href="works.html">Больше работ</a>
+      <a href="https://disk.yandex.ru/d/gTcGOFSikouIvg" target="_blank" rel="noopener">Больше работ</a>
       <a href="partners.html">Партнёрам</a>
     </nav>
     <div class="hphone">
@@ -348,11 +348,11 @@
       </figure>
     </div>
 
-    <a class="morelink" href="works.html">
+    <a class="morelink" href="https://disk.yandex.ru/d/gTcGOFSikouIvg" target="_blank" rel="noopener">
       <span>
         <span class="capsm">Галерея работ</span>
         <span class="d3">Фото и видео с объектов</span>
-        <span class="cap">Больше работ тут. По запросу отправим ссылку на Яндекс.Диск со всеми нашими проектами.</span>
+        <span class="cap">Больше работ тут.</span>
       </span>
       <span class="morearrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -388,7 +388,7 @@
     <div class="head" style="margin-bottom:clamp(24px,3vw,36px)">
       <p class="capsm">Заявка</p>
       <h2 class="d2">Посчитаем бесплатно</h2>
-      <p class="lead">Приложите дизайн-проект или планировку — пришлём предварительный расчёт. Или оставьте номер, и мы перезвоним.</p>
+      <p class="lead"><b style="font-weight:600; color:var(--fg)">Присылать ничего не обязательно:</b> просто оставьте номер, и мы перезвоним. А если есть дизайн-проект или планировка, приложите их, и мы пришлём предварительный расчёт.</p>
     </div>
     <form id="lead" class="sand">
       <div class="field"><label for="f-file">Проект или планировка</label>
@@ -709,7 +709,7 @@
       return;
     }
     if (h.indexOf('#form') !== -1) { goal('cta_click', { place: where, button: label }); return; }
-    if (/works\.html|#works/i.test(h)) { goal('works_click', { place: where, button: label }); return; }
+    if (/disk\.yandex|#works/i.test(h)) { goal('works_click', { place: where, button: label }); return; }
   }, true);
 
   var form = document.getElementById('lead');
