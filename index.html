@@ -397,6 +397,7 @@
       </div>
       <div class="field"><label for="f-name">Как вас зовут</label>
         <input id="f-name" type="text" autocomplete="name" maxlength="60" placeholder="Имя">
+        <p class="cap" id="f-name-err" hidden style="color:var(--orange)">Напишите, как вас зовут.</p>
       </div>
       <div class="field"><label>Как с вами связаться</label>
         <div class="chips">
@@ -506,35 +507,37 @@
     form.addEventListener("submit", async function(e){
       e.preventDefault();
       if(sending) return;
-      var file=document.getElementById("f-file"), who=document.getElementById("f-name"), v=ct.value.trim();
+      var file=document.getElementById("f-file"), who=document.getElementById("f-name"), whoErr=document.getElementById("f-name-err"), v=ct.value.trim();
       var ch=form.querySelector('input[name="ch"]:checked').value;
-      if(ch==="Телефон" ? phoneDigits()!==11 : v.length<3){
-        err.textContent = ch==="Телефон" ? "Введите номер полностью: +7 и 10 цифр." : "Напишите ник или номер телефона.";
-        err.hidden=false; ct.focus(); return;
-      }
-      err.hidden=true;
+      var digits=v.replace(/[\s()+-]/g,"");
+      var noName=who.value.trim().length<2;
+      var badContact=ch==="Телефон" ? phoneDigits()!==11 : !(/^\d{10,15}$/.test(digits) || /^@?(?=.*[a-z])[a-z0-9_]{4,32}$/i.test(v));
+      whoErr.hidden=!noName; err.hidden=!badContact; out.hidden=true; links.hidden=true;
+      if(badContact) err.textContent = ch==="Телефон" ? "Введите номер полностью: +7 и 10 цифр." : "Напишите @ник латиницей или номер телефона целиком.";
+      if(noName || badContact){ (noName?who:ct).focus(); return; }
       var files=Array.from(file.files), big=files.filter(function(f){ return f.size>MAX_FILE; });
       if(files.length>MAX_FILES || big.length){
         say(big.length ? "Файл «"+big[0].name+"» больше 20 МБ. Уберите его из формы и пришлите нам в мессенджер." : "За один раз можно отправить не больше 5 файлов.", !!big.length);
         return;
       }
+      var name=who.value.trim();
       sending=true; btn.disabled=true; links.hidden=true; out.hidden=true;
       var label=btn.textContent, failed=[];
       try{
         btn.textContent="Отправляем…";
-        var lead=await post({type:"lead", name:who.value.trim(), contact:v, channel:ch, files:files.map(function(f){ return f.name; }),
+        var lead=await post({type:"lead", name:name, contact:v, channel:ch, files:files.map(function(f){ return f.name; }),
           page:/partners/.test(location.pathname)?"partners":"index", site:form.querySelector('[name="site"]').value});
         for(var i=0;i<files.length;i++){
           btn.textContent="Отправляем файл "+(i+1)+" из "+files.length+"…";
           try{ await post({type:"file", id:lead.id, name:files[i].name, data:await read(files[i])}); }
           catch(x){ failed.push(files[i].name); }
         }
-        var txt="Спасибо, заявка отправлена! "+(ch==="Телефон"?"Перезвоним на ":"Напишем в "+ch+": ")+v+".";
+        var txt="Спасибо, "+name+"! "+(ch==="Телефон"?"Перезвоним вам на ":"Напишем вам в "+ch+": ")+v+".";
         if(failed.length) txt+=" Не загрузилось: "+failed.join(", ")+". Пришлите, пожалуйста, в мессенджер.";
         say(txt, failed.length>0);
         form.reset(); chips[0].dispatchEvent(new Event("reset-mode"));
       }catch(x){
-        say("Не получилось отправить заявку. Позвоните нам: +7 911 356-09-15, или напишите в мессенджер.", true);
+        say(name+", не получилось отправить заявку. Позвоните нам: +7 911 356-09-15, или напишите в мессенджер.", true);
       }
       btn.textContent=label; btn.disabled=false; sending=false;
     });
