@@ -181,6 +181,17 @@
   .chip .ic{width:16px; height:16px;}
   form{display:grid; gap:14px;}
   .field{display:grid; gap:7px;}
+  .pick{position:relative; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 16px; border:1px dashed var(--ash); border-radius:14px; background:rgba(0,0,0,.03);}
+  .pick input[type=file]{position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer;}
+  .pick:hover{border-color:var(--sky);} .pick:focus-within{outline:2px solid var(--sky); outline-offset:2px;}
+  .pick b{font-weight:600; color:var(--sky);} .pick span{color:var(--muted); font-size:14px;}
+  .files{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
+  .files li{display:flex; align-items:center; gap:10px; min-width:0; font-size:15px;}
+  .files .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+  .files .sz{color:var(--muted); font-size:13px; white-space:nowrap; margin-left:auto;}
+  .files svg{flex:none; width:20px; height:20px;}
+  .files button{flex:none; width:32px; height:32px; border:0; background:none; color:var(--muted); font-size:20px; line-height:1; cursor:pointer; border-radius:8px;}
+  .files button:hover{color:var(--orange);} .files .bad .sz{color:var(--orange);}
   label{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--stone);}
   input,select,textarea{font:inherit; font-size:16px; letter-spacing:-0.22px; padding:15px; border-radius:12px; border:1px solid var(--hair); background:rgba(0,0,0,.03); color:var(--fg); width:100%;}
   :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea{background:rgba(255,255,255,.05);}
@@ -392,7 +403,11 @@
     </div>
     <form id="lead" class="sand">
       <div class="field"><label for="f-file">Проект или планировка</label>
-        <input id="f-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.zip">
+        <div class="pick"><b id="f-pick-b">Выбрать файлы</b><span id="f-pick-s">Можно сразу несколько</span>
+          <input id="f-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.zip">
+        </div>
+        <ul class="files" id="f-list" hidden></ul>
+        <p class="cap" id="f-files-msg" role="status" hidden style="color:var(--orange)"></p>
         <p class="cap">PDF, фото, скан — любой формат. Необязательно.</p>
       </div>
       <div class="field"><label for="f-name">Как вас зовут</label>
@@ -466,6 +481,7 @@
       if(ct){
         ct.addEventListener("focus", function(){ if(!ct.value && ct.dataset.pref==="1") ct.value="+7 "; });
         ct.addEventListener("input", function(){
+          if(err) err.hidden=true;
           if(ct.dataset.pref!=="1") return;
           var at=ct.selectionStart, end=at===ct.value.length, n=ct.value.slice(0,at).replace(/\D/g,"").length;
           ct.value=fmtPhone(ct.value);
@@ -486,9 +502,44 @@
         ct.focus();
       });
     /* Lead intake: the address of the receiver, the bot key is kept there and never on the page */
-    var RECEIVER="https://script.google.com/macros/s/AKfycbyBZlQeIFUFgl2DE4emJHXWnBRciolewmcMO0w3AIAn5P-3fnpD5KnvcLpZUy_4WCoWWQ/exec", MAX_FILE=20*1024*1024, MAX_FILES=5;
+    var RECEIVER="https://script.google.com/macros/s/AKfycbyBZlQeIFUFgl2DE4emJHXWnBRciolewmcMO0w3AIAn5P-3fnpD5KnvcLpZUy_4WCoWWQ/exec", MAX_FILE=20*1024*1024, MAX_FILES=30;
     var PHONE=/^\+7 (?![78]9)\d{3} \d{3}-\d\d-\d\d$/;
     var btn=form.querySelector('button[type="submit"]'), sending=false;
+    /* Chosen files: a second choice adds to the first instead of replacing it */
+    var fin=document.getElementById("f-file"), flist=document.getElementById("f-list"), pickB=document.getElementById("f-pick-b"), pickS=document.getElementById("f-pick-s"), fmsg=document.getElementById("f-files-msg"), kept=[];
+    function sizeOf(n){ return n<1048576 ? Math.max(1,Math.round(n/1024))+" КБ" : (n/1048576).toFixed(1).replace(".",",")+" МБ"; }
+    function setFiles(list){
+      var dt=new DataTransfer(); list.forEach(function(f){ dt.items.add(f); });
+      kept=list; fin.files=dt.files; drawFiles();
+    }
+    function drawFiles(){
+      flist.textContent=""; flist.hidden=!kept.length;
+      kept.forEach(function(f){
+        var li=document.createElement("li"), bad=f.size>MAX_FILE, nm=document.createElement("span"), sz=document.createElement("span"), x=document.createElement("button");
+        li.innerHTML = bad
+          ? '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ff4000"/><path d="M10 5v6M10 14.2v.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
+          : '<svg viewBox="0 0 20 20" role="img" aria-label="Добавлен"><circle cx="10" cy="10" r="10" fill="#1f9d55"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        if(bad) li.className="bad";
+        nm.className="nm"; nm.textContent=f.name; nm.title=f.name;
+        sz.className="sz"; sz.textContent=bad ? "больше 20 МБ" : sizeOf(f.size);
+        x.type="button"; x.textContent="×"; x.setAttribute("aria-label","Убрать "+f.name);
+        x.addEventListener("click", function(){ if(sending) return; fmsg.hidden=true; setFiles(kept.filter(function(k){ return k!==f; })); fin.focus(); });
+        li.append(nm,sz,x); flist.appendChild(li);
+      });
+      pickB.textContent=kept.length ? "+ Добавить ещё" : "Выбрать файлы";
+      pickS.textContent=kept.length ? "Можно приложить несколько документов" : "Можно сразу несколько";
+    }
+    fin.addEventListener("change", function(){
+      if(sending){ setFiles(kept); return; }
+      var all=kept.slice();
+      Array.from(fin.files).forEach(function(f){
+        if(!all.some(function(k){ return k.name===f.name && k.size===f.size && k.lastModified===f.lastModified; })) all.push(f);
+      });
+      var many=all.length>MAX_FILES;
+      fmsg.textContent="Файлов слишком много, добавили не все. Остальные пришлите, пожалуйста, в мессенджер."; fmsg.hidden=!many;
+      setFiles(all.slice(0,MAX_FILES));
+    });
+    form.addEventListener("reset", function(){ kept=[]; fmsg.hidden=true; drawFiles(); });
     function post(data){
       var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, 180000);
       return fetch(RECEIVER,{method:"POST",body:JSON.stringify(data),signal:ctl.signal})
@@ -504,6 +555,17 @@
       });
     }
     function say(txt,withLinks){ out.textContent=txt; out.hidden=false; links.hidden=!withLinks; }
+    // Says what exactly is wrong with a contact that did not pass
+    function whatWrong(ch,v){
+      if(!v || /^\+7?$/.test(v)) return ch==="Телефон" ? "Вы не указали номер телефона." : "Вы не указали номер или ник в "+ch+".";
+      if(/^[\d\s()+-]+$/.test(v)) return "Номер должен быть в формате +7 ХХХ ХХХ‑ХХ‑ХХ.";
+      var nick=v.replace(/^@/,""), eg=" Например: @ivan_spb.";
+      if(nick.indexOf("/")>=0) return "Напишите только ник, без ссылки."+eg;
+      if(/[а-яё]/i.test(nick)) return "В нике русские буквы, а нужны латинские."+eg;
+      if(/[^a-z0-9_]/i.test(nick)) return "В нике лишние символы. Можно только латинские буквы, цифры и _."+eg;
+      if(!/[a-z]/i.test(nick)) return "В нике нет букв."+eg;
+      return (nick.length<4 ? "Ник слишком короткий." : "Ник слишком длинный.")+" Проверьте, всё ли верно."+eg;
+    }
     form.addEventListener("submit", async function(e){
       e.preventDefault();
       if(sending) return;
@@ -514,11 +576,11 @@
       var noName=who.value.trim().length<2;
       var badContact=ch==="Телефон" ? !PHONE.test(v) : !(PHONE.test(v) || /^@?(?=.*[a-z])[a-z0-9_]{4,32}$/i.test(v));
       whoErr.hidden=!noName; err.hidden=!badContact; out.hidden=true; links.hidden=true;
-      if(badContact) err.textContent = ch==="Телефон" ? "Введите номер полностью: +7 и 10 цифр." : "Напишите @ник латиницей или номер телефона целиком.";
+      if(badContact) err.textContent=whatWrong(ch,v);
       if(noName || badContact){ (noName?who:ct).focus(); return; }
       var files=Array.from(file.files), big=files.filter(function(f){ return f.size>MAX_FILE; });
-      if(files.length>MAX_FILES || big.length){
-        say(big.length ? "Файл «"+big[0].name+"» больше 20 МБ. Уберите его из формы и пришлите нам в мессенджер." : "За один раз можно отправить не больше 5 файлов.", !!big.length);
+      if(big.length){
+        say("Файл «"+big[0].name+"» больше 20 МБ. Уберите его из формы и пришлите нам в мессенджер.", true);
         return;
       }
       var name=who.value.trim();
