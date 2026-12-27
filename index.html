@@ -395,6 +395,9 @@
         <input id="f-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.zip">
         <p class="cap">PDF, фото, скан — любой формат. Необязательно.</p>
       </div>
+      <div class="field"><label for="f-name">Как вас зовут</label>
+        <input id="f-name" type="text" autocomplete="name" maxlength="60" placeholder="Имя">
+      </div>
       <div class="field"><label>Как с вами связаться</label>
         <div class="chips">
           <label class="chip"><input type="radio" name="ch" value="Телефон" checked><span>Телефон</span></label>
@@ -405,8 +408,9 @@
         <p class="cap" id="f-hint">Перезвоним на этот номер.</p>
         <p class="cap" id="f-err" hidden style="color:var(--orange)">Введите номер полностью: +7 и 10 цифр.</p>
       </div>
+      <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px">
       <button class="btn btn-sky" type="submit" style="justify-self:start">Отправить</button>
-      <div class="out" id="out" hidden></div>
+      <div class="out" id="out" role="status" hidden></div>
       <div id="links" hidden style="display:flex; gap:10px; flex-wrap:wrap">
         <a class="btn btn-line" href="https://t.me/rovnytok" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
         <a class="btn btn-line" href="https://max.ru/" target="_blank" rel="noopener"><img class="ic" src="img/max.svg" alt="" width="18" height="18">MAX</a>
@@ -471,6 +475,9 @@
           if(err) err.hidden=true;
         });
       }
+      chips[0].addEventListener("reset-mode", function(){
+        var m=modes[this.value]; ct.type=m[0]; ct.placeholder=m[1]; hint.textContent=m[2]; ct.dataset.pref="1"; ct.value="";
+      });
       for(var i=0;i<chips.length;i++) chips[i].addEventListener("change", function(){
         var m=modes[this.value]; if(!m||!ct) return;
         ct.type=m[0]; ct.placeholder=m[1]; if(hint) hint.textContent=m[2]; ct.value="";
@@ -478,23 +485,58 @@
         if(ct.dataset.pref==="1") ct.value="+7 ";
         ct.focus();
       });
-    form.addEventListener("submit", function(e){
+    /* Lead intake: the address of the receiver, the bot key is kept there and never on the page */
+    var RECEIVER="https://script.google.com/macros/s/AKfycbyBZlQeIFUFgl2DE4emJHXWnBRciolewmcMO0w3AIAn5P-3fnpD5KnvcLpZUy_4WCoWWQ/exec", MAX_FILE=20*1024*1024, MAX_FILES=5;
+    var btn=form.querySelector('button[type="submit"]'), sending=false;
+    function post(data){
+      var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, 180000);
+      return fetch(RECEIVER,{method:"POST",body:JSON.stringify(data),signal:ctl.signal})
+        .then(function(r){ return r.json(); })
+        .then(function(r){ if(!r.ok) throw new Error(r.error); return r; })
+        .finally(function(){ clearTimeout(t); });
+    }
+    function read(f){
+      return new Promise(function(ok,no){
+        var r=new FileReader();
+        r.onload=function(){ ok(r.result.slice(r.result.indexOf(",")+1)); };
+        r.onerror=no; r.readAsDataURL(f);
+      });
+    }
+    function say(txt,withLinks){ out.textContent=txt; out.hidden=false; links.hidden=!withLinks; }
+    form.addEventListener("submit", async function(e){
       e.preventDefault();
-      var file=document.getElementById("f-file"), phone=document.getElementById("f-contact");
-      if(phone && phone.dataset.pref==="1" && phone.value.trim() && phoneDigits()!==11){
-        if(err) err.hidden=false; phone.focus(); return;
+      if(sending) return;
+      var file=document.getElementById("f-file"), who=document.getElementById("f-name"), v=ct.value.trim();
+      var ch=form.querySelector('input[name="ch"]:checked').value;
+      if(ch==="Телефон" ? phoneDigits()!==11 : v.length<3){
+        err.textContent = ch==="Телефон" ? "Введите номер полностью: +7 и 10 цифр." : "Напишите ник или номер телефона.";
+        err.hidden=false; ct.focus(); return;
       }
-      if(err) err.hidden=true;
-      var names=[];
-      if(file && file.files) for(var i=0;i<file.files.length;i++) names.push(file.files[i].name);
-      var txt="Спасибо! ";
-      var ch=form.querySelector('input[name="ch"]:checked');
-      var chv=ch?ch.value:"Телефон";
-      if(phone && phone.value.trim()) txt+=(chv==="Телефон"?"Перезвоним на ":"Напишем в "+chv+": ")+phone.value.trim()+". ";
-      if(names.length) txt+="Файлы ("+names.join(", ")+") пришлите, пожалуйста, одним сообщением в мессенджер — так они дойдут быстрее всего.";
-      else if(!phone || !phone.value.trim()) txt+="Напишите нам в мессенджер — ответим и посчитаем.";
-      else txt+="Если есть проект или планировка, пришлите их в мессенджер.";
-      out.textContent=txt; out.hidden=false; links.hidden=false;
+      err.hidden=true;
+      var files=Array.from(file.files), big=files.filter(function(f){ return f.size>MAX_FILE; });
+      if(files.length>MAX_FILES || big.length){
+        say(big.length ? "Файл «"+big[0].name+"» больше 20 МБ. Уберите его из формы и пришлите нам в мессенджер." : "За один раз можно отправить не больше 5 файлов.", !!big.length);
+        return;
+      }
+      sending=true; btn.disabled=true; links.hidden=true; out.hidden=true;
+      var label=btn.textContent, failed=[];
+      try{
+        btn.textContent="Отправляем…";
+        var lead=await post({type:"lead", name:who.value.trim(), contact:v, channel:ch, files:files.map(function(f){ return f.name; }),
+          page:/partners/.test(location.pathname)?"partners":"index", site:form.querySelector('[name="site"]').value});
+        for(var i=0;i<files.length;i++){
+          btn.textContent="Отправляем файл "+(i+1)+" из "+files.length+"…";
+          try{ await post({type:"file", id:lead.id, name:files[i].name, data:await read(files[i])}); }
+          catch(x){ failed.push(files[i].name); }
+        }
+        var txt="Спасибо, заявка отправлена! "+(ch==="Телефон"?"Перезвоним на ":"Напишем в "+ch+": ")+v+".";
+        if(failed.length) txt+=" Не загрузилось: "+failed.join(", ")+". Пришлите, пожалуйста, в мессенджер.";
+        say(txt, failed.length>0);
+        form.reset(); chips[0].dispatchEvent(new Event("reset-mode"));
+      }catch(x){
+        say("Не получилось отправить заявку. Позвоните нам: +7 911 356-09-15, или напишите в мессенджер.", true);
+      }
+      btn.textContent=label; btn.disabled=false; sending=false;
     });
   })();
 </script>
