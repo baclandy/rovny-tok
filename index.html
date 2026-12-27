@@ -181,10 +181,6 @@
   .chip .ic{width:16px; height:16px;}
   form{display:grid; gap:14px;}
   .field{display:grid; gap:7px;}
-  .pick{position:relative; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 16px; border:1px dashed var(--ash); border-radius:14px; background:rgba(0,0,0,.03);}
-  .pick input[type=file]{position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer;}
-  .pick:hover{border-color:var(--sky);} .pick:focus-within{outline:2px solid var(--sky); outline-offset:2px;}
-  .pick b{font-weight:600; color:var(--sky);} .pick span{color:var(--muted); font-size:14px;}
   .files{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
   .files li{display:flex; align-items:center; gap:10px; min-width:0; font-size:15px;}
   .files .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
@@ -403,12 +399,10 @@
     </div>
     <form id="lead" class="sand">
       <div class="field"><label for="f-file">Проект или планировка</label>
-        <div class="pick"><b id="f-pick-b">Выбрать файлы</b><span id="f-pick-s">Можно сразу несколько</span>
-          <input id="f-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.zip">
-        </div>
+        <input id="f-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.zip">
         <ul class="files" id="f-list" hidden></ul>
         <p class="cap" id="f-files-msg" role="status" hidden style="color:var(--orange)"></p>
-        <p class="cap">PDF, фото, скан — любой формат. Необязательно.</p>
+        <p class="cap">PDF, фото, скан — любой формат. Можно несколько документов. Необязательно.</p>
       </div>
       <div class="field"><label for="f-name">Как вас зовут</label>
         <input id="f-name" type="text" autocomplete="name" maxlength="60" placeholder="Имя">
@@ -506,7 +500,7 @@
     var PHONE=/^\+7 (?![78]9)\d{3} \d{3}-\d\d-\d\d$/;
     var btn=form.querySelector('button[type="submit"]'), sending=false;
     /* Chosen files: a second choice adds to the first instead of replacing it */
-    var fin=document.getElementById("f-file"), flist=document.getElementById("f-list"), pickB=document.getElementById("f-pick-b"), pickS=document.getElementById("f-pick-s"), fmsg=document.getElementById("f-files-msg"), kept=[];
+    var fin=document.getElementById("f-file"), flist=document.getElementById("f-list"), fmsg=document.getElementById("f-files-msg"), kept=[];
     function sizeOf(n){ return n<1048576 ? Math.max(1,Math.round(n/1024))+" КБ" : (n/1048576).toFixed(1).replace(".",",")+" МБ"; }
     function setFiles(list){
       var dt=new DataTransfer(); list.forEach(function(f){ dt.items.add(f); });
@@ -526,8 +520,6 @@
         x.addEventListener("click", function(){ if(sending) return; fmsg.hidden=true; setFiles(kept.filter(function(k){ return k!==f; })); fin.focus(); });
         li.append(nm,sz,x); flist.appendChild(li);
       });
-      pickB.textContent=kept.length ? "+ Добавить ещё" : "Выбрать файлы";
-      pickS.textContent=kept.length ? "Можно приложить несколько документов" : "Можно сразу несколько";
     }
     fin.addEventListener("change", function(){
       if(sending){ setFiles(kept); return; }
