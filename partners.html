@@ -457,7 +457,9 @@
                  "MAX":["text","@ник или номер телефона","Напишем в MAX на этот номер или ник."]};
       var PH="+7 ___ ___‑__‑__";
       function fmtPhone(v){
-        var d=v.replace(/\D/g,"").replace(/^[^9]+/,"").slice(0,10);
+        var d=v.replace(/^\s*\+7/,"").replace(/\D/g,"");
+        if(d.length>10 && /^[78][3489]/.test(d)) d=d.slice(1);
+        d=d.slice(0,10);
         var r="+7 "+d.slice(0,3);
         if(d.length>3) r+=" "+d.slice(3,6);
         if(d.length>6) r+="-"+d.slice(6,8);
@@ -489,7 +491,7 @@
       });
     /* Lead intake: the address of the receiver, the bot key is kept there and never on the page */
     var RECEIVER="https://script.google.com/macros/s/AKfycbyBZlQeIFUFgl2DE4emJHXWnBRciolewmcMO0w3AIAn5P-3fnpD5KnvcLpZUy_4WCoWWQ/exec", MAX_FILE=20*1024*1024, MAX_FILES=5;
-    var PHONE=/^\+7 9\d\d \d{3}-\d\d-\d\d$/;
+    var PHONE=/^\+7 (?![78]9)\d{3} \d{3}-\d\d-\d\d$/;
     var btn=form.querySelector('button[type="submit"]'), sending=false;
     function post(data){
       var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, 180000);
@@ -512,11 +514,11 @@
       var file=document.getElementById("f-file"), who=document.getElementById("f-name"), whoErr=document.getElementById("f-name-err"), v=ct.value.trim();
       var ch=form.querySelector('input[name="ch"]:checked').value;
       var digits=v.replace(/[\s()+-]/g,"");
-      if(/^[78]?9\d{9}$/.test(digits)) v=fmtPhone(digits);
+      if((v[0]==="+" ? /^7\d{10}$/ : /^(?:[78](?=[3489]))?\d{10}$/).test(digits)) v=fmtPhone(v);
       var noName=who.value.trim().length<2;
       var badContact=ch==="Телефон" ? !PHONE.test(v) : !(PHONE.test(v) || /^@?(?=.*[a-z])[a-z0-9_]{4,32}$/i.test(v));
       whoErr.hidden=!noName; err.hidden=!badContact; out.hidden=true; links.hidden=true;
-      if(badContact) err.textContent = ch==="Телефон" ? "Введите мобильный номер полностью: +7 и 10 цифр." : "Напишите @ник латиницей или номер телефона целиком.";
+      if(badContact) err.textContent = ch==="Телефон" ? "Введите номер полностью: +7 и 10 цифр." : "Напишите @ник латиницей или номер телефона целиком.";
       if(noName || badContact){ (noName?who:ct).focus(); return; }
       var files=Array.from(file.files), big=files.filter(function(f){ return f.size>MAX_FILE; });
       if(files.length>MAX_FILES || big.length){
