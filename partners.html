@@ -85,6 +85,7 @@
   .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:center;}
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
   .meta-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:24px; margin-top:clamp(40px,6vw,88px); padding-top:28px; border-top:1px solid var(--hair);}
+  @media (min-width:760px){.meta-row{grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:36px;}}
   .meta .v{font-weight:600; font-size:clamp(1.9rem,3vw,2.6rem); letter-spacing:-0.04em; line-height:1;}
   .meta .l{margin-top:10px; font-size:14px; letter-spacing:-0.56px; color:var(--muted); max-width:17em;}
 
@@ -103,6 +104,20 @@
   @media (max-width:900px){ .wide{grid-template-columns:1fr;} }
   .wide img{width:100%; height:auto; border-radius:18px; box-shadow:var(--shadow-subtle);}
 
+  .rev{display:grid; grid-template-columns:minmax(0,1fr); gap:16px;}
+  .rcards{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:18px;} .rcards::-webkit-scrollbar{display:none;}
+  .rbox{position:relative;}
+  .rbox button{position:absolute; z-index:1; top:50%; margin-top:-22px; width:44px; height:44px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:var(--sky); color:#fff; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.18);} .rbox .prev{left:-14px;} .rbox .next{right:-14px;} .rbox button svg{width:22px; height:22px;}
+  .rate{display:flex; flex-wrap:wrap; align-items:center; gap:12px 32px; text-decoration:none; color:inherit; transition:box-shadow .2s;} .rate:hover{box-shadow:var(--shadow-md);}
+  .rate .big{display:flex; align-items:center; gap:10px; font-weight:700; font-size:clamp(3rem,6vw,4.5rem); line-height:1; letter-spacing:-0.04em;} .rate .big svg{width:.7em; height:.7em;}
+  .rate .d3, .rate .cap{display:block;} .rate .cap{margin-top:6px;}
+  .rate .go{color:var(--sky); font-weight:600; margin-left:auto;}
+  .rcard{flex:0 0 calc((100% - 32px)/3); min-width:0; scroll-snap-align:start; margin:0; display:flex; flex-direction:column; gap:14px;}
+  .rcard .stars{display:flex; gap:3px;} .rcard .stars svg{width:18px; height:18px;}
+  .rcard blockquote{margin:0; font-size:16px; line-height:1.5;}
+  .rcard figcaption{margin-top:auto;} .rcard .cap{display:block; margin-top:4px;}
+  @media (max-width:900px){.rcard{flex-basis:calc((100% - 16px)/2);} .rbox button{width:36px; height:36px; margin-top:-18px;}}
+  @media (max-width:640px){.rcard{flex-basis:88%;} .rate .go{margin-left:0;}}
   .sand{background:var(--sand); border-radius:18px; padding:clamp(24px,3.4vw,36px);}
   .cardbox{background:var(--card); border-radius:12px; padding:clamp(20px,2.6vw,28px); box-shadow:var(--shadow-subtle);}
 
@@ -241,13 +256,14 @@
     </a>
     <nav>
       <a href="#works">Объекты</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#deal">Условия партнёрства</a>
       <a href="https://disk.yandex.ru/d/gTcGOFSikouIvg" target="_blank" rel="noopener">Больше работ</a>
       <a href="index.html">Клиентам</a>
     </nav>
     <div class="hphone">
       <a class="num" href="tel:+79113560915">+7 911 356-09-15</a>
-      <span class="apps"><a href="https://t.me/rovnytok" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX" title="MAX"><img class="ic" src="img/max.svg" alt="" width="14" height="14"></a></span>
+      <span class="apps"><a href="https://t.me/rovnytok" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://max.ru/u/f9LHodD0cOIPtHmyGY1p3LArCY_Ok5PW47Gq3xIWx8EHxDcmu-eye8YMlAc" target="_blank" rel="noopener" aria-label="MAX" title="MAX"><img class="ic" src="img/max.svg" alt="" width="14" height="14"></a></span>
     </div>
     <a class="btn btn-sky" href="#form">Сделать расчёт</a>
   </div>
@@ -272,6 +288,8 @@
     </div>
 
     <div class="meta-row">
+      <div class="meta"><div class="v">10+ лет</div><div class="l">опыта в электрике</div></div>
+      <div class="meta"><div class="v">150+</div><div class="l">объектов уже сделали</div></div>
       <div class="meta"><div class="v">0 ₽</div><div class="l">расчёт по проекту и выезд на замер</div></div>
       <div class="meta"><div class="v">4–7 дней</div><div class="l">в среднем на объект</div></div>
       <div class="meta"><div class="v">3 человека</div><div class="l">бригада на объекте; на больших объектах подключаем вторую</div></div>
@@ -374,6 +392,74 @@
   </div>
 </section>
 
+<section class="sect" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <p class="capsm">Отзывы</p>
+      <h2 class="d2">Что говорят<br>заказчики</h2>
+    </div>
+    <div class="rev">
+      <a class="sand rate" href="https://profi.ru/profile/GazizovRR18" target="_blank" rel="noopener">
+        <span class="big"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg>4,8</span>
+        <span><span class="d3">56 отзывов на Профи.ру</span>
+        <span class="cap">53 из них с пятью звёздами.</span></span>
+        <span class="go">Читать на Профи.ру →</span>
+      </a>
+      <div class="rbox">
+      <div class="rcards" tabindex="0" role="region" aria-label="Отзывы заказчиков">
+      <figure class="sand rcard">
+        <span class="stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></span>
+        <blockquote>Всё чётко и профессионально … И оочень чисто работает! Посчитал и заказал материалы, помог с раскладкой электрических точек, подключил коллегу и ребята сделали всё по черновым работам качественно и в оговорённые сроки.</blockquote>
+        <figcaption><strong>Катерина К</strong><span class="cap">Электрика с нуля после перепланировки</span></figcaption>
+      </figure>
+      <figure class="sand rcard">
+        <span class="stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></span>
+        <blockquote>Сам закупал ГОСТовское, есть весь нужный инструмент, предлагал сэкономить там, где можно, знает, где штробить нельзя, всегда на связи, ответил на все мои новичковые вопросы … Сделает всё по уму.</blockquote>
+        <figcaption><strong>Евгений</strong><span class="cap">Проводка и щит в двухкомнатной квартире</span></figcaption>
+      </figure>
+      <figure class="sand rcard">
+        <span class="stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></span>
+        <blockquote>Сделал всё аккуратно и грамотно! … Сам покупал материалы, искал, где купить бюджетнее. Сделал всё в соответствии с проектом, а проект у нас не простой.</blockquote>
+        <figcaption><strong>Елена</strong><span class="cap">Проводка и щит в трёхкомнатной квартире</span></figcaption>
+      </figure>
+      <figure class="sand rcard">
+        <span class="stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></span>
+        <blockquote>Всё сделал качественно и в срок. Приехал, обсудили объём работ и цену, сам закупил материалы, после себя оставил чистоту, порядок … Цена была оговорена до начала работ и не менялась по итогу.</blockquote>
+        <figcaption><strong>Милена</strong><span class="cap">Вся электрика в однокомнатной квартире</span></figcaption>
+      </figure>
+      <figure class="sand rcard">
+        <span class="stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></span>
+        <blockquote>Всё сделал в лучшем виде! Огромный набор инструментов, работал со строительным пылесосом, осталась чистота! Я всем довольна, буду рекомендовать.</blockquote>
+        <figcaption><strong>Юлия</strong><span class="cap">Проводка и розетки</span></figcaption>
+      </figure>
+      <figure class="sand rcard">
+        <span class="stars" role="img" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></span>
+        <blockquote>Никакого мусора, чистота. Объяснил, что, куда и почему именно так. Даже всё подписал для сборщиков кухни, ну красота! Я обычно долго и придирчиво выбираю мастеров и тут не прогадала!</blockquote>
+        <figcaption><strong>Лиза</strong><span class="cap">Разводка электропроводки</span></figcaption>
+      </figure>
+      </div>
+        <button class="prev" type="button" aria-label="Предыдущие отзывы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="next" type="button" aria-label="Следующие отзывы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var box = document.querySelector(".rcards");
+  function go(d){
+    var step = box.children[1].offsetLeft - box.children[0].offsetLeft, max = box.scrollWidth - box.clientWidth;
+    var to = box.scrollLeft + d * step * Math.max(1, Math.round(box.clientWidth / step));
+    /* past the last card comes the first one, and back */
+    if (d > 0 && box.scrollLeft > max - 8) to = 0;
+    if (d < 0 && box.scrollLeft < 8) to = max;
+    box.scrollTo({left: to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
+  document.querySelector(".rbox .prev").onclick = function(){ go(-1); };
+  document.querySelector(".rbox .next").onclick = function(){ go(1); };
+})();
+</script>
+
 <section class="sect" id="deal">
   <div class="wrap">
     <div class="head">
@@ -427,7 +513,7 @@
       <div class="out" id="out" role="status" hidden></div>
       <div id="links" hidden style="display:flex; gap:10px; flex-wrap:wrap">
         <a class="btn btn-line" href="https://t.me/rovnytok" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
-        <a class="btn btn-line" href="https://max.ru/" target="_blank" rel="noopener"><img class="ic" src="img/max.svg" alt="" width="18" height="18">MAX</a>
+        <a class="btn btn-line" href="https://max.ru/u/f9LHodD0cOIPtHmyGY1p3LArCY_Ok5PW47Gq3xIWx8EHxDcmu-eye8YMlAc" target="_blank" rel="noopener"><img class="ic" src="img/max.svg" alt="" width="18" height="18">MAX</a>
       </div>
     </form>
   </div>
@@ -448,7 +534,7 @@
         <p class="d3" style="margin-top:12px"><a href="tel:+79113560915" style="text-decoration:none; white-space:nowrap; font-weight:600; letter-spacing:-0.01em; font-variant-numeric:lining-nums proportional-nums">+7 911 356-09-15</a></p>
         <div class="msgrow">
           <a class="btn btn-line" href="https://t.me/rovnytok" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
-          <a class="btn btn-line" href="https://max.ru/" target="_blank" rel="noopener"><img class="ic" src="img/max.svg" alt="" width="18" height="18">MAX</a>
+          <a class="btn btn-line" href="https://max.ru/u/f9LHodD0cOIPtHmyGY1p3LArCY_Ok5PW47Gq3xIWx8EHxDcmu-eye8YMlAc" target="_blank" rel="noopener"><img class="ic" src="img/max.svg" alt="" width="18" height="18">MAX</a>
         </div>
       </div>
     </div>
@@ -586,6 +672,7 @@
         btn.textContent="Отправляем…";
         var lead=await post({type:"lead", name:name, contact:v, channel:ch, files:files.map(function(f){ return f.name; }),
           page:/partners/.test(location.pathname)?"partners":"index", site:form.querySelector('[name="site"]').value});
+        form.dispatchEvent(new Event("lead-accepted"));
         for(var i=0;i<files.length;i++){
           btn.textContent="Отправляем файл "+(i+1)+" из "+files.length+"…";
           try{ await post({type:"file", id:lead.id, name:files[i].name, data:await read(files[i])}); }
@@ -680,7 +767,7 @@
     function put(el){ if (el) rows.push(rect(el)); }
     put(document.querySelector(".hero .meta-row"));
     document.querySelectorAll(".sect").forEach(function(s){
-      s.querySelectorAll(".head, .obj, .morelink, .two, ul.pts").forEach(function(el){
+      s.querySelectorAll(".head, .obj, .morelink, .two, .rev, ul.pts").forEach(function(el){
         if (el.matches(".two ul.pts")) return;
         var r = rect(el), p = rows[rows.length - 1];
         if (r.t < p.b) p.b = Math.max(p.b, r.b); else rows.push(r);
@@ -813,18 +900,24 @@
       return;
     }
     if (h.indexOf('#form') !== -1) { goal('cta_click', { place: where, button: label }); return; }
+    if (/profi\.ru/i.test(h)) { goal('reviews_click', { place: where, button: label }); return; }
     if (/disk\.yandex|#works/i.test(h)) { goal('works_click', { place: where, button: label }); return; }
   }, true);
 
   var form = document.getElementById('lead');
-  if (form) form.addEventListener('submit', function(){
+  function lead(name){
     var ch = form.querySelector('input[name="ch"]:checked');
     var file = document.getElementById('f-file');
-    goal('lead_submit', {
+    goal(name, {
       channel: ch ? ch.value : '',
       file: (file && file.files && file.files.length) ? 'прикрепил файл' : 'без файла'
     });
-  });
+  }
+  /* lead_try: pressed the button; lead_submit: the request was accepted */
+  if (form) {
+    form.addEventListener('submit', function(){ lead('lead_try'); });
+    form.addEventListener('lead-accepted', function(){ lead('lead_submit'); });
+  }
 
   var page = document.getElementById('lb');
   document.addEventListener('click', function(e){
