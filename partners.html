@@ -13,8 +13,8 @@
 <meta property="og:description" content="Берём электромонтаж на ваших объектах целиком: отдельный прайс для партнёров, заказчика не уводим, цену клиенту назначаете вы. Санкт-Петербург и область.">
 <meta property="og:url" content="https://baclandy.github.io/rovny-tok/partners.html">
 <meta property="og:image" content="https://baclandy.github.io/rovny-tok/img/hero-shield-lanskoe.jpg">
-<meta property="og:image:width" content="748">
-<meta property="og:image:height" content="958">
+<meta property="og:image:width" content="715">
+<meta property="og:image:height" content="927">
 <meta property="og:image:alt" content="Собранный квартирный щит с подписанными автоматами">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Страница для дизайнеров, прорабов и ремонтных компаний: примеры работ, бесплатный расчёт и замер, условия партнёрства по электромонтажу и форма заявки.">
@@ -93,8 +93,10 @@
   .two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:start;}
   @media (max-width:900px){ .two{grid-template-columns:1fr;} }
 
-  .objs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.4vw,32px);}
-  @media (max-width:600px){ .objs{grid-template-columns:1fr;} }
+  .objs{display:flex; align-items:flex-start; gap:clamp(20px,2.4vw,32px); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:12px;} .objs::-webkit-scrollbar{display:none;}
+  figure.obj{flex:0 0 calc((100% - 2 * clamp(20px,2.4vw,32px)) / 3); min-width:0; scroll-snap-align:start; margin:0;}
+  @media (max-width:900px){ figure.obj{flex-basis:calc((100% - clamp(20px,2.4vw,32px)) / 2);} }
+  @media (max-width:600px){ figure.obj{flex-basis:88%;} }
   figure.obj img{width:100%; height:auto; border-radius:12px; box-shadow:var(--shadow-subtle);}
   figure.obj figcaption{margin-top:16px; display:grid; gap:7px;}
   .obj .addr{font-size:21px; letter-spacing:-0.02em;}
@@ -177,6 +179,8 @@
   @media (max-width:760px){ .foot{grid-template-columns:1fr;} }
   footer .btn-line{padding:10px 13px; font-size:14px; gap:7px; white-space:nowrap;}
   footer .btn-line .ic{width:16px; height:16px;}
+  .req{color:var(--orange); font-weight:600;}
+  .opt{text-transform:none; letter-spacing:-0.3px; font-weight:400; opacity:.75;}
   .msgrow{margin-top:14px; display:flex; gap:8px; flex-wrap:nowrap;}
   @media (max-width:420px){ .msgrow{flex-wrap:wrap;} }
 
@@ -282,7 +286,7 @@
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="img/hero-shield-lanskoe.jpg" alt="Собранный квартирный щит с автоматами и реле напряжения" width="748" height="958">
+        <img src="img/hero-shield-lanskoe.jpg" alt="Собранный квартирный щит с автоматами и реле напряжения" width="715" height="927">
       </figure>
     </div>
 
@@ -291,8 +295,8 @@
       <div class="meta"><div class="v">150+</div><div class="l">объектов уже сделали</div></div>
       <div class="meta"><div class="v">0 ₽</div><div class="l">расчёт по проекту и выезд на замер</div></div>
       <div class="meta"><div class="v">4–7 дней</div><div class="l">в среднем на объект</div></div>
-      <div class="meta"><div class="v">3 человека</div><div class="l">бригада на объекте; на больших объектах подключаем вторую</div></div>
-      <div class="meta"><div class="v">24 мес.</div><div class="l">гарантия на монтаж со дня завершения работ</div></div>
+      <div class="meta"><div class="v">3 человека</div><div class="l">бригада на объекте</div></div>
+      <div class="meta"><div class="v">2 года</div><div class="l">гарантия на монтаж</div></div>
     </div>
   </div>
 </section>
@@ -303,6 +307,7 @@
       <p class="capsm">Объекты</p>
       <h2 class="d2">Как выглядит<br>наша работа</h2>
     </div>
+    <div class="rbox">
     <div class="objs">
       <figure class="obj">
         <img src="img/montazh-romanovskaya.jpg" alt="Кабельные трассы по потолку и стенам" width="1125" height="1500">
@@ -377,6 +382,9 @@
         </figcaption>
       </figure>
     </div>
+        <button class="prev" type="button" aria-label="Предыдущие фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="next" type="button" aria-label="Следующие фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
 
     <a class="morelink" href="https://disk.yandex.ru/d/gTcGOFSikouIvg" target="_blank" rel="noopener">
       <span>
@@ -445,17 +453,21 @@
 </section>
 <script>
 (function(){
-  var box = document.querySelector(".rcards");
-  function go(d){
-    var step = box.children[1].offsetLeft - box.children[0].offsetLeft, max = box.scrollWidth - box.clientWidth;
-    var to = box.scrollLeft + d * step * Math.max(1, Math.round(box.clientWidth / step));
-    /* past the last card comes the first one, and back */
-    if (d > 0 && box.scrollLeft > max - 8) to = 0;
-    if (d < 0 && box.scrollLeft < 8) to = max;
-    box.scrollTo({left: to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-  }
-  document.querySelector(".rbox .prev").onclick = function(){ go(-1); };
-  document.querySelector(".rbox .next").onclick = function(){ go(1); };
+  [].forEach.call(document.querySelectorAll(".rbox"), function(wrap){
+    var box = wrap.querySelector(".rcards, .objs");
+    if (!box || box.children.length < 2) return;
+    function go(d){
+      var step = box.children[1].offsetLeft - box.children[0].offsetLeft, max = box.scrollWidth - box.clientWidth;
+      var to = box.scrollLeft + d * step * Math.max(1, Math.round(box.clientWidth / step));
+      /* past the last card comes the first one, and back */
+      if (d > 0 && box.scrollLeft > max - 8) to = 0;
+      if (d < 0 && box.scrollLeft < 8) to = max;
+      box.scrollTo({left: to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    }
+    var p = wrap.querySelector(".prev"), n = wrap.querySelector(".next");
+    if (p) p.onclick = function(){ go(-1); };
+    if (n) n.onclick = function(){ go(1); };
+  });
 })();
 </script>
 
@@ -464,17 +476,17 @@
     <div class="head">
       <p class="capsm">Условия партнёрства</p>
       <h2 class="d2">Индивидуальные<br>условия</h2>
-      <p class="lead">Стоимость индивидуальна для каждого партнёра. Работаем так, как удобно вам.</p>
+      <p class="lead">Стоимость индивидуальна для каждого партнёра.<br>Работаем так, как удобно вам.</p>
     </div>
     <ul class="pts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); display:grid; gap:28px; align-items:start">
-      <li><span class="n">01</span><strong>Заказчика не уводим</strong><p>Работу в обход вас не берём.</p></li>
-      <li><span class="n">02</span><strong>Цену заказчику назначаете вы</strong><p>Мы называем свою стоимость, дальше всё на ваше усмотрение.</p></li>
-      <li><span class="n">03</span><strong>Общение — как удобно вам</strong><p>Можем общаться с заказчиком напрямую, можем — только с вами.</p></li>
-      <li><span class="n">04</span><strong>Бесплатный замер</strong><p>Приезжаем на объект и всё замеряем сами.</p></li>
-      <li><span class="n">05</span><strong>Смета и договор</strong><p>Присылаем полную подробную смету. Договор заключаем, если требуется.</p></li>
-      <li><span class="n">06</span><strong>Материал закупаем сами</strong><p>Привозим на объект для заказчика вместе с чеком.</p></li>
-      <li><span class="n">07</span><strong>Быстро и качественно</strong><p>Укладываемся в сроки, весь инструмент есть, всегда на связи.</p></li>
-      <li><span class="n">08</span><strong>После нас всегда чисто</strong><p>Убираем за собой и выносим мусор.</p></li>
+      <li><span class="n">01</span><strong>Заказчик остаётся вашим</strong><p>В обход партнёра заказы не берём.</p></li>
+      <li><span class="n">02</span><strong>Цену назначаете вы</strong><p>Называем свою стоимость — наценка на ваше усмотрение.</p></li>
+      <li><span class="n">03</span><strong>Формат общения выбираете вы</strong><p>Работаем с заказчиком напрямую или только через вас.</p></li>
+      <li><span class="n">04</span><strong>Замер бесплатно</strong><p>Выезжаем на объект и делаем замеры сами.</p></li>
+      <li><span class="n">05</span><strong>Смета и договор</strong><p>Присылаем подробную смету, при необходимости заключаем договор.</p></li>
+      <li><span class="n">06</span><strong>Материалы на нас</strong><p>Закупаем и привозим на объект с чеком.</p></li>
+      <li><span class="n">07</span><strong>Сроки и качество</strong><p>Работаем в срок, со своим инструментом и всегда на связи.</p></li>
+      <li><span class="n">08</span><strong>Объект сдаём чистым</strong><p>Убираем за собой и вывозим мусор.</p></li>
     </ul>
   </div>
 </section>
@@ -484,20 +496,20 @@
     <div class="head" style="margin-bottom:clamp(24px,3vw,36px)">
       <p class="capsm">Заявка</p>
       <h2 class="d2">Посчитаем бесплатно</h2>
-      <p class="lead">Оставьте номер, и мы перезвоним. А если есть дизайн-проект или планировка, приложите их, и мы пришлём предварительный расчёт.</p>
+      <p class="lead">Оставьте контакт, и мы свяжемся — позвоним или напишем, как вам удобнее. А если есть дизайн-проект или планировка, приложите их, и мы пришлём расчёт.</p>
     </div>
     <form id="lead" class="sand">
-      <div class="field"><label for="f-file">Проект или планировка</label>
+      <div class="field"><label for="f-file">Проект или планировка <span class="opt">— необязательно</span></label>
         <input id="f-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.zip">
         <ul class="files" id="f-list" hidden></ul>
         <p class="cap" id="f-files-msg" role="status" hidden style="color:var(--orange)"></p>
-        <p class="cap">PDF, фото, скан — любой формат. Можно несколько документов. Необязательно.</p>
+        <p class="cap">PDF, фото, скан — любой формат. Можно несколько документов.</p>
       </div>
-      <div class="field"><label for="f-name">Как вас зовут</label>
+      <div class="field"><label for="f-name">Как вас зовут <span class="req">*</span></label>
         <input id="f-name" type="text" autocomplete="name" maxlength="60" placeholder="Имя">
         <p class="cap" id="f-name-err" hidden style="color:var(--orange)">Напишите, как вас зовут.</p>
       </div>
-      <div class="field"><label>Как с вами связаться</label>
+      <div class="field"><label for="f-contact">Как с вами связаться <span class="req">*</span></label>
         <div class="chips">
           <label class="chip"><input type="radio" name="ch" value="Телефон" checked><span>Телефон</span></label>
           <label class="chip"><input type="radio" name="ch" value="Telegram"><span><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Telegram</span></label>
@@ -526,7 +538,7 @@
           <svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10.2" stroke="currentColor" stroke-width="1.2"/><path d="M12.4 4.4 6.6 12.3h3.8l-.9 5.3 5.9-7.9h-3.9l.9-5.3Z" fill="var(--sky)"/></svg>
           Ровный ток
         </a>
-        <p class="cap" style="margin-top:14px">Электромонтаж под ключ</p>
+        <p class="cap" style="margin-top:14px">Больше 10 лет в электромонтаже. Берём работу целиком: считаем нагрузку, ведём разводку, собираем щит, подключаем технику и сдаём под чистовую отделку. Санкт-Петербург и Ленинградская область, 150+ сданных объектов, гарантия на монтаж — 2 года.</p>
       </div>
       <div>
         <p class="capsm">Связь</p>
@@ -534,6 +546,12 @@
         <div class="msgrow">
           <a class="btn btn-line" href="https://t.me/rovnytok" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
           <a class="btn btn-line" href="https://max.ru/u/f9LHodD0cOIPtHmyGY1p3LArCY_Ok5PW47Gq3xIWx8EHxDcmu-eye8YMlAc" target="_blank" rel="noopener"><img class="ic" src="img/max.svg" alt="" width="18" height="18">MAX</a>
+        </div>
+      </div>
+      <div>
+        <div class="msgrow" style="flex-wrap:wrap; margin-top:0">
+          <a class="btn btn-line" href="https://profi.ru/profile/GazizovRR18" target="_blank" rel="noopener">Отзывы</a>
+          <a class="btn btn-line" href="https://disk.yandex.ru/d/gTcGOFSikouIvg" target="_blank" rel="noopener">Примеры работ</a>
         </div>
       </div>
     </div>
